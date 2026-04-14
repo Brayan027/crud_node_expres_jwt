@@ -1,0 +1,46 @@
+@baseUrl = http://localhost:40
+
+### 1) Login (obtiene token)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "usuario": "ttrayan",
+  "password": "12"
+}
+
+### 2) Listar clientes
+GET {{baseUrl}}/api/clientes
+
+### 3) Crear cliente
+POST {{baseUrl}}/api/clientes
+Content-Type: application/json
+
+{
+  "id": 4,
+  "nombre": "NAME 4",
+  "apellido": "LAST NAME 4",
+  "telefono": "#7723"
+}
+
+### 4) Eliminar cliente
+PUT {{baseUrl}}/api/clientes
+Content-Type: application/json
+
+{
+  "id": 4
+}
+
+### 5) Crear/actualizar usuario (ruta protegida)
+# Reemplaza <TOKEN_JWT> por el token devuelto en login.
+POST {{baseUrl}}/api/usuarios
+Content-Type: application/json
+Authorization: Bearer <TOKEN_JWT>
+
+{
+  "id": 21,
+  "nombre": "8",
+  "usuario": "#tttr",
+  "password": "12",
+  "activo": 1
+}
